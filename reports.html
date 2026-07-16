@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataSight — Reports</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23A78BFA%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <div class="topnav">
+    <div class="brand"><span class="mark">DS</span> DataSight</div>
+    <nav class="nav-pill">
+      <a href="index.html">Overview</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="copilot.html">Copilot</a>
+      <a href="reports.html" class="active">Reports</a>
+    </nav>
+    <div class="nav-right">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="reportSearch" placeholder="Search reports..." oninput="filterReports(this.value)">
+      </div>
+      <div style="position:relative;">
+        <button class="icon-btn" onclick="toggleDropdown('notifDrop')" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="badge-dot"></span>
+        </button>
+        <div class="dropdown" id="notifDrop">
+          <div class="dropdown-header flex-between">Notifications <a href="#" onclick="markAllRead();return false;" style="color:var(--accent);font-size:11px;font-weight:700;">Mark all read</a></div>
+          <div id="notifList"></div>
+        </div>
+      </div>
+      <div class="avatar-wrap">
+        <button class="avatar-btn" onclick="toggleDropdown('avatarDrop')">
+          <span class="avatar js-user-initials">OB</span>
+          <span class="avatar-meta"><span class="name js-user-name">Olivia Brooks</span><span class="role js-user-role">Head of Analytics</span></span>
+        </button>
+        <div class="dropdown" id="avatarDrop" style="min-width:220px;">
+          <div class="dropdown-item" onclick="openModal('settingsModal')">⚙️ Settings</div>
+          <div class="dropdown-item" onclick="toggleTheme()">🌗 Toggle theme</div>
+          <div class="dropdown-item" onclick="showToast('Opening billing (demo)')">💳 Billing</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" onclick="handleLogout()">↪ Log out</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-head">
+    <div>
+      <h1>Reports</h1>
+      <p>Power BI dashboards and Copilot-generated report boards in one place.</p>
+    </div>
+    <button class="btn btn-primary" onclick="showToast('New report draft created')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      New Report
+    </button>
+  </div>
+
+  <div class="reports-toolbar">
+    <div class="filter-chips" id="filterChips"></div>
+    <div style="font-size:12.5px;color:var(--muted);"><span id="reportCount">6</span> reports</div>
+  </div>
+
+  <div class="reports-grid" id="reportsGrid"></div>
+
+  <footer class="page-footer">DataSight — Enterprise Data Analytics Copilot · Demo build, all data simulated</footer>
+</div>
+
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Settings</h3><button class="modal-close" onclick="closeModal('settingsModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="setting-row"><div><div class="setting-label">Dark mode</div><div class="setting-sub">Use the low-light interface</div></div><div class="switch on" id="themeSwitch" onclick="toggleTheme()"></div></div>
+      <div class="setting-row"><div><div class="setting-label">Auto-refresh reports</div><div class="setting-sub">Reload data every 15 minutes</div></div><div class="switch on" onclick="this.classList.toggle('on'); showToast('Preference saved')"></div></div>
+      <div style="margin-top:18px;display:flex;gap:10px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="closeModal('settingsModal'); showToast('Settings saved')">Save changes</button>
+        <button class="btn" onclick="closeModal('settingsModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Report preview modal -->
+<div class="modal-overlay" id="previewModal">
+  <div class="modal" style="width:min(720px,100%);">
+    <div class="modal-head"><h3 id="previewTitle">Report</h3><button class="modal-close" onclick="closeModal('previewModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="chart-wrap" style="height:230px;"><svg id="previewChart"></svg></div>
+      <div id="previewMeta" style="display:flex;gap:20px;margin-top:14px;font-size:12.5px;color:var(--muted);"></div>
+      <div style="margin-top:18px;display:flex;gap:10px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="exportCurrentReport()">⬇ Export data (CSV)</button>
+        <button class="btn" onclick="closeModal('previewModal')">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  const R = DS_DATA.reports;
+  const filters = ['All', 'Power BI', 'SQL Copilot'];
+  let activeFilter = 'All';
+  let currentReports = [...R];
+  let previewingId = null;
+
+  function renderFilterChips(){
+    document.getElementById('filterChips').innerHTML = filters.map(f => `
+      <button class="filter-chip ${f===activeFilter?'active':''}" onclick="setFilter('${f}', this)">${f}</button>`).join('');
+  }
+  function setFilter(f, btn){
+    activeFilter = f;
+    document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilters();
+  }
+  function filterReports(q){ applyFilters(q); }
+  function applyFilters(q){
+    const query = (q ?? document.getElementById('reportSearch').value).toLowerCase();
+    currentReports = R.filter(r =>
+      (activeFilter === 'All' || r.type === activeFilter) &&
+      (r.name.toLowerCase().includes(query) || r.owner.toLowerCase().includes(query))
+    );
+    renderReports();
+  }
+
+  function miniChartSvg(kind, color){
+    const w=280,h=110;
+    if(kind === 'map'){
+      let dots = '';
+      for(let i=0;i<60;i++){
+        const x = 10 + Math.random()*260, y = 10 + Math.random()*90;
+        dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.4" fill="${color}" opacity="${(0.2+Math.random()*0.5).toFixed(2)}"/>`;
+      }
+      return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${dots}</svg>`;
+    }
+    if(kind === 'bar'){
+      let bars = '';
+      const vals = [40,70,55,90,65,80,50];
+      vals.forEach((v,i)=>{
+        const bw = (w-20)/vals.length - 6;
+        const x = 10 + i*((w-20)/vals.length);
+        const bh = (v/100)*(h-20);
+        bars += `<rect x="${x.toFixed(1)}" y="${(h-10-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${color}" opacity="0.85"/>`;
+      });
+      return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${bars}</svg>`;
+    }
+    // line
+    const pts = [20,35,28,50,42,60,55,70,62,80,75,90];
+    const stepX = (w-20)/(pts.length-1);
+    const max = Math.max(...pts), min = Math.min(...pts);
+    const coords = pts.map((p,i)=>[10+i*stepX, h-10-((p-min)/(max-min))*(h-20)]);
+    const path = coords.map((c,i)=>(i===0?'M':'L')+c[0].toFixed(1)+' '+c[1].toFixed(1)).join(' ');
+    const area = path + ` L${coords[coords.length-1][0]},${h} L${coords[0][0]},${h} Z`;
+    return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+      <path d="${area}" fill="${color}" opacity="0.18"/>
+      <path d="${path}" fill="none" stroke="${color}" stroke-width="2.2"/>
+    </svg>`;
+  }
+
+  function colorFor(type){ return type === 'Power BI' ? 'var(--accent)' : 'var(--accent4)'; }
+  function getColor(varName){
+    if(!varName.startsWith('var(')) return varName;
+    return getComputedStyle(document.body).getPropertyValue(varName.slice(4,-1).trim()).trim();
+  }
+
+  function renderReports(){
+    document.getElementById('reportCount').textContent = currentReports.length;
+    document.getElementById('reportsGrid').innerHTML = currentReports.map(r => `
+      <div class="card report-card">
+        <div class="report-thumb">
+          <span class="report-type">${r.type}</span>
+          ${miniChartSvg(r.chart, getColor(colorFor(r.type)))}
+        </div>
+        <div>
+          <div class="card-title" style="font-size:14px;">${r.name}</div>
+          <div class="report-meta mt-6"><span>${r.owner}</span><span>${r.updated}</span></div>
+        </div>
+        <div class="report-meta"><span>${r.views.toLocaleString()} views</span></div>
+        <div class="report-actions">
+          <button class="btn btn-sm" onclick="previewReport('${r.id}')">▶ Run</button>
+          <button class="btn btn-sm" onclick="exportReport('${r.id}')">⬇ Export</button>
+          <button class="btn btn-sm btn-ghost" onclick="toggleFavorite('${r.id}', this)">☆</button>
+        </div>
+      </div>`).join('') || `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;">No reports match your filters.</div>`;
+  }
+
+  function toggleFavorite(id, btn){
+    const isFav = btn.textContent.trim() === '★';
+    btn.textContent = isFav ? '☆' : '★';
+    btn.style.color = isFav ? '' : 'var(--accent2)';
+    showToast(isFav ? 'Removed from favorites' : 'Added to favorites');
+  }
+
+  function previewReport(id){
+    const r = R.find(x => x.id === id);
+    previewingId = id;
+    document.getElementById('previewTitle').textContent = r.name;
+    const points = [40,52,48,60,55,70,66,80,74,90,85,100,92,110,104,120];
+    renderLineChart(document.getElementById('previewChart'), points, { color: colorFor(r.type) });
+    document.getElementById('previewMeta').innerHTML = `
+      <div><b style="color:var(--text)">${r.owner}</b><br>Owner</div>
+      <div><b style="color:var(--text)">${r.updated}</b><br>Last updated</div>
+      <div><b style="color:var(--text)">${r.views.toLocaleString()}</b><br>Views</div>
+      <div><b style="color:var(--text)">${r.type}</b><br>Source</div>`;
+    openModal('previewModal');
+  }
+
+  function exportReport(id){
+    const r = R.find(x => x.id === id);
+    exportCSV(r.name.toLowerCase().replace(/\s+/g,'_') + '.csv',
+      ['Metric','Value'],
+      [['Views', r.views], ['Owner', r.owner], ['Last updated', r.updated], ['Source', r.type]]);
+  }
+  function exportCurrentReport(){
+    if(previewingId) exportReport(previewingId);
+  }
+
+  renderFilterChips();
+  renderReports();
+</script>
+</body>
+</html>
