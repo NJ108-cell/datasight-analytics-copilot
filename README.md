@@ -4,7 +4,14 @@
 
 **Project dashboard:** [Repository](https://github.com/NJ108-cell/datasight-analytics-copilot) · [Issues](https://github.com/NJ108-cell/datasight-analytics-copilot/issues) · [Commits](https://github.com/NJ108-cell/datasight-analytics-copilot/commits/main) · [Releases](https://github.com/NJ108-cell/datasight-analytics-copilot/releases)
 
-[Overview](#overview) · [Features](#features) · [Technology stack](#technology-stack) · [Getting started](#getting-started) · [Usage](#usage) · [Contributing](#contributing) · [Detailed documentation](#detailed-documentation)
+<table><tr><td><strong>DATASIGHT / DATA PREPARATION PIPELINE</strong><br>Bring CSV, Excel, or database data into an AI-assisted workflow for cleaning and structure.</td><td align="center"><code>INGEST</code><br>↓<br><code>PREPARE</code><br>↓<br><code>ANALYZE</code></td></tr></table>
+
+<details><summary>Open the data-workbench guide</summary>
+
+[Overview](#overview) · [Features](#features) · [Setup](#getting-started)
+
+</details>
+
 
 ## Overview
 
