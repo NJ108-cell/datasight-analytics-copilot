@@ -13,6 +13,18 @@
 </details>
 
 
+<table>
+<tr><td colspan="5" align="center"><strong>DATA PREPARATION / LIVE REPOSITORY PULSE</strong><br><sub>Project-level counters and activity, not account-wide profile totals.</sub></td></tr>
+<tr><td colspan="5" align="center"><a href="https://github.com/NJ108-cell/datasight-analytics-copilot/stargazers"><img src="https://img.shields.io/github/stars/NJ108-cell/datasight-analytics-copilot?style=for-the-badge&amp;color=22D3EE&amp;logo=github&amp;logoColor=white" alt="datasight-analytics-copilot Stars"></a> <a href="https://github.com/NJ108-cell/datasight-analytics-copilot/network/members"><img src="https://img.shields.io/github/forks/NJ108-cell/datasight-analytics-copilot?style=for-the-badge&amp;color=22D3EE&amp;logo=github&amp;logoColor=white" alt="datasight-analytics-copilot Forks"></a> <a href="https://github.com/NJ108-cell/datasight-analytics-copilot/issues"><img src="https://img.shields.io/github/issues/NJ108-cell/datasight-analytics-copilot?style=for-the-badge&amp;color=22D3EE&amp;logo=github&amp;logoColor=white" alt="datasight-analytics-copilot Issues"></a> <a href="https://github.com/NJ108-cell/datasight-analytics-copilot/graphs/contributors"><img src="https://img.shields.io/github/contributors/NJ108-cell/datasight-analytics-copilot?style=for-the-badge&amp;color=22D3EE&amp;logo=github&amp;logoColor=white" alt="datasight-analytics-copilot Contributors"></a> <a href="https://github.com/NJ108-cell/datasight-analytics-copilot/pulse"><img src="https://img.shields.io/github/commit-activity/m/NJ108-cell/datasight-analytics-copilot?style=for-the-badge&amp;color=22D3EE&amp;logo=github&amp;logoColor=white" alt="datasight-analytics-copilot Monthly commits"></a></td></tr>
+<tr><td colspan="5" align="center"><a href="https://github.com/NJ108-cell/datasight-analytics-copilot/pulse">Activity timeline</a> · <a href="https://github.com/NJ108-cell/datasight-analytics-copilot/graphs/languages">Language mix</a> · <a href="https://github.com/NJ108-cell/datasight-analytics-copilot/graphs/contributors">Contributor graph</a> · <a href="https://github.com/NJ108-cell/datasight-analytics-copilot/issues">Issue tracker</a></td></tr>
+</table>
+
+<details><summary>Explore the live project dashboard</summary>
+
+[Repository overview](https://github.com/NJ108-cell/datasight-analytics-copilot) · [Commit history](https://github.com/NJ108-cell/datasight-analytics-copilot/commits) · [Release history](https://github.com/NJ108-cell/datasight-analytics-copilot/releases)
+
+</details>
+
 ## Overview
 
 DataSight is a browser-based analytics interface with overview, analytics, copilot, and reports pages.  
